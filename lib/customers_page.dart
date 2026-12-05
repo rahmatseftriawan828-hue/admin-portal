@@ -73,8 +73,8 @@ class _CustomersPageState extends State<CustomersPage> {
                 runSpacing: 12,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  SizedBox(
-                    width: 280,
+                                    ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 280),
                     child: TextField(
                       onChanged: (v) => setState(() => _q = v),
                       decoration: const InputDecoration(
