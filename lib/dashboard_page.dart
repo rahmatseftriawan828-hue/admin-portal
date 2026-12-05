@@ -4,8 +4,8 @@ import 'theme.dart';
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
 
-  Widget _stat(IconData icon, String label, String value) => SizedBox(
-        width: 250,
+    Widget _stat(IconData icon, String label, String value) => ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 220, maxWidth: 320),
         child: Panel(
           child: Row(
             children: [
