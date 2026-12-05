@@ -161,9 +161,15 @@ class _AdminShellState extends State<AdminShell> {
               children: [
                 if (wide) _topBar(),
                 Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(24),
-                    child: _page(_i),
+                                    child: SingleChildScrollView(
+                    padding: EdgeInsets.all(wide ? 24 : 16),
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1400),
+                        child: _page(_i),
+                      ),
+                    ),
                   ),
                 ),
               ],
