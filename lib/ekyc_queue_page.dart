@@ -53,8 +53,8 @@ class _EkycQueuePageState extends State<EkycQueuePage> {
                     backgroundColor: Color(0xFFDFF1E8),
                     child: Icon(Icons.person, color: kGreen),
                   ),
-                  SizedBox(
-                    width: 300,
+                                    ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 300),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
