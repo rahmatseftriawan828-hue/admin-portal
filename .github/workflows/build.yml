@@ -18,6 +18,11 @@ jobs:
       - run: flutter create . --platforms=web --project-name admin_portal
       - run: flutter pub get
       - run: flutter build web --release
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --assets=build/web --name=mbislamic-administrator --compatibility-date=2026-12-01
       - uses: actions/upload-artifact@v4
         with:
           name: admin-portal-web
