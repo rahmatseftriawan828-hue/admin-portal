@@ -4,23 +4,30 @@ import 'login_screen.dart';
 import 'dashboard_page.dart';
 import 'customers_page.dart';
 import 'ekyc_queue_page.dart';
+import 'transactions_page.dart';
+import 'recon_page.dart';
+import 'complaints_page.dart';
+import 'content_page.dart';
+import 'settings_page.dart';
+import 'audit_page.dart';
 
 class _Item {
   final IconData icon;
   final String label;
-  const _Item(this.icon, this.label);
+  final Color color;
+  const _Item(this.icon, this.label, this.color);
 }
 
 const _items = [
-  _Item(Icons.dashboard_outlined, 'Dashboard'),
-  _Item(Icons.people_outline, 'Nasabah'),
-  _Item(Icons.verified_user_outlined, 'Antrean eKYC'),
-  _Item(Icons.swap_horiz, 'Transaksi'),
-  _Item(Icons.account_balance_outlined, 'Rekonsiliasi QRIS'),
-  _Item(Icons.support_agent, 'Keluhan'),
-  _Item(Icons.campaign_outlined, 'Notifikasi dan Konten'),
-  _Item(Icons.settings_outlined, 'Pengaturan'),
-  _Item(Icons.history, 'Log Audit'),
+  _Item(Icons.dashboard_rounded, 'Dashboard', Color(0xFF2DD4BF)),
+  _Item(Icons.people_alt_rounded, 'Nasabah', Color(0xFF60A5FA)),
+  _Item(Icons.verified_user_rounded, 'Antrean eKYC', Color(0xFFFB7185)),
+  _Item(Icons.swap_horiz_rounded, 'Transaksi', Color(0xFFA78BFA)),
+  _Item(Icons.account_balance_rounded, 'Rekonsiliasi QRIS', Color(0xFFFBBF24)),
+  _Item(Icons.support_agent_rounded, 'Keluhan', Color(0xFFFB923C)),
+  _Item(Icons.campaign_rounded, 'Notifikasi dan Konten', Color(0xFFF472B6)),
+  _Item(Icons.settings_rounded, 'Pengaturan', Color(0xFF38BDF8)),
+  _Item(Icons.history_rounded, 'Log Audit', Color(0xFF94A3B8)),
 ];
 
 class AdminShell extends StatefulWidget {
@@ -43,33 +50,51 @@ class _AdminShellState extends State<AdminShell> {
         return const CustomersPage();
       case 2:
         return const EkycQueuePage();
+      case 3:
+        return const TransactionsPage();
+      case 4:
+        return const ReconPage();
+      case 5:
+        return const ComplaintsPage();
+      case 6:
+        return const ContentPage();
+      case 7:
+        return const SettingsPage();
       default:
-        return _Soon(_items[i].label);
+        return const AuditPage();
     }
   }
 
   Widget _tile(int n, bool inDrawer) {
     final sel = _i == n;
+    final it = _items[n];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
       child: Material(
-        color: sel ? const Color(0x22FFFFFF) : Colors.transparent,
-        borderRadius: BorderRadius.circular(10),
+        color: sel ? const Color(0x26FFFFFF) : Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
         child: InkWell(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           onTap: () {
             setState(() => _i = n);
             if (inDrawer) Navigator.of(context).pop();
           },
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
             child: Row(
               children: [
-                Icon(_items[n].icon,
-                    color: sel ? kGold : Colors.white70, size: 20),
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(
+                    color: it.color.withAlpha(sel ? 70 : 40),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(it.icon, color: it.color, size: 20),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(_items[n].label,
+                  child: Text(it.label,
                       style: TextStyle(
                           color: sel ? Colors.white : Colors.white70,
                           fontWeight: sel ? FontWeight.w700 : FontWeight.w500)),
@@ -84,7 +109,7 @@ class _AdminShellState extends State<AdminShell> {
 
   Widget _sidebar({bool inDrawer = false}) {
     return Container(
-      width: inDrawer ? null : 250,
+      width: inDrawer ? null : 260,
       color: const Color(0xFF06402F),
       child: SafeArea(
         child: Column(
@@ -104,7 +129,7 @@ class _AdminShellState extends State<AdminShell> {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
             Expanded(
               child: ListView(
                 children: [
@@ -161,7 +186,7 @@ class _AdminShellState extends State<AdminShell> {
               children: [
                 if (wide) _topBar(),
                 Expanded(
-                                    child: SingleChildScrollView(
+                  child: SingleChildScrollView(
                     padding: EdgeInsets.all(wide ? 24 : 16),
                     child: Align(
                       alignment: Alignment.topCenter,
@@ -177,25 +202,6 @@ class _AdminShellState extends State<AdminShell> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _Soon extends StatelessWidget {
-  final String title;
-  const _Soon(this.title);
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        PageTitle(title),
-        const Panel(
-          child: Text('Segera hadir.',
-              style: TextStyle(color: kMuted, fontSize: 15)),
-        ),
-      ],
     );
   }
 }
